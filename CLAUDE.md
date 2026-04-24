@@ -17,8 +17,7 @@ bun run <file.ts>    # run a specific server directly
 
 ## Architecture
 
-- `index.ts` — entry point
-- `src/simple.ts` — minimal MCP server exposing dummy tools (`calculator_sum`, `meteo_paris`) for testing connections
-- Each example is a standalone MCP server built with `@modelcontextprotocol/sdk`
-- Hono is available for HTTP transport layers where needed
-- Runtime: Bun (not Node.js) — use `Bun.*` APIs over Node `fs`/`path` equivalents where applicable
+- `src/index.ts` — entry point
+- `src/simple.ts` — server exposing dummy tools
+- `src/dynamic.ts` — server exposing variable tools depending on the entry url
+- `src/proxy.ts` — server proxying mcp requests to multiple other endpoints
