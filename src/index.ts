@@ -1,7 +1,14 @@
-import app from "./simple.ts";
+import { Hono } from 'hono'
+import simple from './simple.ts'
+import dynamic from './dynamic.ts'
 
-const port = Number(process.env.PORT ?? 3000);
+const app = new Hono()
+app.route('/', simple)
+app.route('/', dynamic)
 
-Bun.serve({ fetch: app.fetch, port });
+const port = Number(process.env.PORT ?? 3000)
+Bun.serve({ fetch: app.fetch, port })
 
-console.log(`MCP server running on http://localhost:${port}/mcp`);
+console.log(`MCP server running on http://localhost:${port}`)
+console.log(`  /mcp          — simple server`)
+console.log(`  /mcp/:id      — dynamic server (ids: math, text, random, <any>)`)
